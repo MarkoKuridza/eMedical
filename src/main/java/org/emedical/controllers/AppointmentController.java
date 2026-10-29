@@ -14,7 +14,10 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
+
 
 @RestController
 @RequiredArgsConstructor
@@ -36,6 +39,15 @@ public class AppointmentController {
         var response = appointmentService.createAppointment(request, user);
         return ResponseEntity.ok(response);
     }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/all-appointments-time")
+    public ResponseEntity<?> getAllApointmentsFromDateToNow(@RequestParam LocalDate start) {
+        
+        var response = appointmentService.getAllAppointmentsBetweenTimes(start, LocalDateTime.now());
+        return ResponseEntity.ok(response);
+    }
+    
 
 
     @PreAuthorize("hasRole('NURSE')")

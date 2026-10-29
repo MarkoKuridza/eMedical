@@ -16,6 +16,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import org.emedical.exceptions.NotFoundException;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -75,6 +76,20 @@ public class AppointmentServiceImpl implements AppointmentService {
         return appointmentRepository.findAppointmentEntitiesByTeam_TeamIdOrderByAppointmentDateAsc(id)
                 .stream().map(a -> modelMapper.map(a, Appointment.class))
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public  List<Appointment> getAllAppointmentsBetweenTimes(LocalDate start, LocalDateTime end) {
+
+        LocalDateTime startDateTime = start.atStartOfDay();
+
+        if(startDateTime.isAfter(end)) 
+            throw new IllegalArgumentException("Start date must be before end date");
+
+        return  appointmentRepository.findByAppointmentDateBetween(startDateTime, end)
+                .stream().map(a -> modelMapper.map(a, Appointment.class))
+                .collect(Collectors.toList());
+
     }
 
     @Override

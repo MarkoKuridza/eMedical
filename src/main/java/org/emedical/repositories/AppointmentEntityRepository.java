@@ -9,6 +9,9 @@ import java.util.List;
 import java.util.Optional;
 
 public interface AppointmentEntityRepository extends JpaRepository<AppointmentEntity, Integer> {
+
+    List<AppointmentEntity> findByAppointmentDateBetween(LocalDateTime startDate, LocalDateTime endDate);
+
     List<AppointmentEntity> findAppointmentEntitiesByTeam_TeamIdOrderByAppointmentDateAsc(Integer id);
 
     List<AppointmentEntity> findAppointmentEntitiesByTeam_TeamIdAndAppointmentStatusOrderByAppointmentDateAsc(Integer teamId, Status status);
