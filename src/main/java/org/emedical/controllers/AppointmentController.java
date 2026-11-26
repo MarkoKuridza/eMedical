@@ -8,14 +8,13 @@ import org.emedical.models.dto.Appointment;
 import org.emedical.models.requests.AppointmentRequest;
 import org.emedical.security.CustomUserDetails;
 import org.emedical.service.AppointmentService;
+import org.emedical.specifications.AppointmentFilter;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
 
@@ -41,10 +40,10 @@ public class AppointmentController {
     }
 
     @PreAuthorize("hasRole('ADMIN')")
-    @GetMapping("/all-appointments-time")
-    public ResponseEntity<?> getAllApointmentsFromDateToNow(@RequestParam LocalDate start) {
+    @PostMapping("/all-appointments-time")
+    public ResponseEntity<?> getAllApointmentsFromDateToNow(@RequestBody AppointmentFilter filter) {
         
-        var response = appointmentService.getAllAppointmentsBetweenTimes(start, LocalDateTime.now());
+        var response = appointmentService.getAllAppointmentsBetweenTimes(filter);
         return ResponseEntity.ok(response);
     }
     

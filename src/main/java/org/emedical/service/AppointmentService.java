@@ -4,9 +4,8 @@ import org.emedical.exceptions.NotFoundException;
 import org.emedical.models.dto.Appointment;
 import org.emedical.models.requests.AppointmentRequest;
 import org.emedical.security.CustomUserDetails;
+import org.emedical.specifications.AppointmentFilter;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
 public interface AppointmentService {
@@ -14,7 +13,7 @@ public interface AppointmentService {
 
     List<Appointment> getAllAppointmentsByTeamId(Integer id);
 
-    List<Appointment> getAllAppointmentsBetweenTimes(LocalDate start, LocalDateTime end);
+    List<Appointment> getAllAppointmentsBetweenTimes(AppointmentFilter filter);
 
     List<Appointment> getAppointmentsPendingCompletion(Integer teamId);
 

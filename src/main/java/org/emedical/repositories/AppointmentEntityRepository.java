@@ -3,12 +3,13 @@ package org.emedical.repositories;
 import org.emedical.models.entities.AppointmentEntity;
 import org.emedical.models.enums.Status;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-public interface AppointmentEntityRepository extends JpaRepository<AppointmentEntity, Integer> {
+public interface AppointmentEntityRepository extends JpaRepository<AppointmentEntity, Integer>, JpaSpecificationExecutor<AppointmentEntity> {
 
     List<AppointmentEntity> findByAppointmentDateBetween(LocalDateTime startDate, LocalDateTime endDate);
 

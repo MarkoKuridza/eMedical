@@ -12,11 +12,13 @@ import org.emedical.repositories.*;
 import org.emedical.security.CustomUserDetails;
 import org.emedical.service.AppointmentService;
 import org.emedical.service.WebSocketNotificationService;
+import org.emedical.specifications.AppointmentFilter;
+import org.emedical.specifications.AppointmentSpecification;
 import org.modelmapper.ModelMapper;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.emedical.exceptions.NotFoundException;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -79,14 +81,22 @@ public class AppointmentServiceImpl implements AppointmentService {
     }
 
     @Override
-    public  List<Appointment> getAllAppointmentsBetweenTimes(LocalDate start, LocalDateTime end) {
+    public  List<Appointment> getAllAppointmentsBetweenTimes(AppointmentFilter filter) {
 
-        LocalDateTime startDateTime = start.atStartOfDay();
+        LocalDateTime startDateTime = filter.getStart();
 
-        if(startDateTime.isAfter(end)) 
+        if(startDateTime.isAfter(filter.getEnd())) 
             throw new IllegalArgumentException("Start date must be before end date");
 
-        return  appointmentRepository.findByAppointmentDateBetween(startDateTime, end)
+
+        Specification<AppointmentEntity> specification = 
+                AppointmentSpecification.betweenDates(filter.getStart(), filter.getEnd())
+                    .and(AppointmentSpecification.hasDoctorId(filter.getDoctorId()))
+                    .and(AppointmentSpecification.hasNurseId(filter.getNurseId()))
+                    .and(AppointmentSpecification.hasPatientId(filter.getPatientId()))
+                    .and(AppointmentSpecification.hasTeamId(filter.getTeamId()));
+
+        return  appointmentRepository.findAll(specification)
                 .stream().map(a -> modelMapper.map(a, Appointment.class))
                 .collect(Collectors.toList());
 
@@ -294,4 +304,18 @@ public class AppointmentServiceImpl implements AppointmentService {
             throw new BadRequestException("Doctor already has an appointment at this time.");
         }
     }
+
+    public List<AppointmentEntity> searchAppointments(AppointmentFilter filter) {
+
+        Specification<AppointmentEntity> specification = 
+            AppointmentSpecification.betweenDates(filter.getStart(), filter.getEnd())
+                .and(AppointmentSpecification.hasDoctorId(filter.getDoctorId()))
+                .and(AppointmentSpecification.hasNurseId(filter.getNurseId()))
+                .and(AppointmentSpecification.hasPatientId(filter.getPatientId()))
+                .and(AppointmentSpecification.hasTeamId(filter.getTeamId()));
+
+        return  appointmentRepository.findAll(specification);
+    }
+
+
 }

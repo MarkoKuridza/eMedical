@@ -70,7 +70,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PUT, "/api/teams/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/teams/**").hasRole("ADMIN")
 
-                        .requestMatchers(HttpMethod.GET, "/api/appointment/all-appointments-time").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/appointment/all-appointments-time").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/appointment/**").hasAnyRole("DOCTOR", "NURSE")                        
                         .requestMatchers(HttpMethod.POST, "/api/appointment/**").hasRole("NURSE")
                         .requestMatchers(HttpMethod.PUT, "/api/appointment/**").hasAnyRole("NURSE")
